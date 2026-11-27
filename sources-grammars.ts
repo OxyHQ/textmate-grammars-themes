@@ -503,6 +503,12 @@ export const sourcesCommunity: GrammarSource[] = [
     categories: ['config'],
   },
   {
+    name: 'bloom',
+    displayName: 'Bloom',
+    source: 'https://github.com/OxyHQ/Bloom/blob/main/packages/bloom-vscode/syntaxes/bloom.tmLanguage.json',
+    categories: ['general', 'web'],
+  },
+  {
     name: 'blade',
     source: 'https://github.com/laravel/vs-code-extension/blob/main/syntaxes/blade.tmLanguage.json',
     categories: ['web', 'markup'],

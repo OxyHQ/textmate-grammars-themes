@@ -1,0 +1,32 @@
+import Bloom
+
+@Observable
+public final class FeedModel {
+  public private(set) var posts: [Post] = []
+  public private(set) var isLoading = false
+
+  public func like(_ post: Post) async throws {
+    guard let i = posts.firstIndex(where: { $0.id == post.id }) else { return }
+    posts[i].likes += 1
+  }
+}
+
+public struct PostRow: View {
+  let post: Post
+  @State private var expanded = false
+
+  var body: some View {
+    VStack {
+      Text("\(post.author.name) wrote \(post.likes) likes")
+      switch post.status {
+      case .draft: Text("Draft")
+      case let .failed(message): Text(message).foreground(.danger)
+      default: EmptyView()
+      }
+    }
+    .padding(.md)
+    .onPress { expanded.toggle() }
+  }
+}
+
+// From https://github.com/OxyHQ/Bloom/blob/main/docs/bloom-lang-spec.mdx
